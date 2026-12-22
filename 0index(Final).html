@@ -3,117 +3,265 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>💜 Nosso Cantinho 💜</title>
+<title>❄️ Nosso Cantinho ❄️</title>
 <style>
+:root {
+  --azul-noite: #0b2a4a;
+  --azul-profundo: #1e3a8a;
+  --azul-gelo: #7dd3fc;
+  --branco: #ffffff;
+  --neve: #e0f2fe;
+}
+
 body {
   margin: 0;
+  min-height: 100vh;
   font-family: "Poppins", sans-serif;
-  background: linear-gradient(135deg, #f9a8d4, #c084fc);
-  color: white;
+  background: linear-gradient(180deg, var(--azul-noite) 0%, #1d5a8c 55%, #7dd3fc 90%, var(--neve) 100%);
+  background-attachment: fixed;
+  color: var(--branco);
   text-align: center;
   overflow-x: hidden;
 }
+
 h1 {
   font-size: 2.5rem;
   margin-top: 2rem;
-  text-shadow: 0 3px 8px rgba(0,0,0,0.3);
+  color: var(--neve);
+  text-shadow: 0 0 12px rgba(125,211,252,0.8), 0 3px 8px rgba(0,0,0,0.3);
+  position: relative;
+  z-index: 2;
 }
 #contador {
   font-size: 1.1rem;
-  background: rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.15);
   display: inline-block;
   padding: 10px 25px;
   border-radius: 12px;
   margin: 10px 0 30px 0;
+  border: 1px solid rgba(186,230,253,0.6);
+  backdrop-filter: blur(4px);
+  position: relative;
+  z-index: 2;
 }
 
+/* ===== CARROSSEL ===== */
 .carousel-container {
   position: relative;
   overflow: hidden;
   width: 90%;
   max-width: 700px;
   margin: 0 auto 30px auto;
+  padding: 10px 0;
+  z-index: 2;
 }
 .carousel-track {
   display: flex;
   transition: transform 0.5s ease-in-out;
   gap: 20px;
 }
+/* Efeito de vidro gelado: borda translúcida, brilho interno e reflexo */
 .carousel-track img {
   width: 200px;
   height: 200px;
   border-radius: 15px;
   object-fit: cover;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-  transition: transform 0.5s ease, opacity 0.5s ease;
+  border: 3px solid rgba(255,255,255,0.55);
+  box-shadow:
+    inset 0 0 25px rgba(255,255,255,0.45),
+    inset 10px 10px 20px rgba(255,255,255,0.25),
+    0 8px 22px rgba(11,42,74,0.45);
+  filter: saturate(1.1) brightness(1.04);
+  transition: transform 0.5s ease, opacity 0.5s ease, box-shadow 0.5s ease;
   animation: float 3s ease-in-out infinite alternate;
+  flex-shrink: 0;
 }
+/* translate no float e transform no scale não se conflitam */
 .carousel-track img.active {
   transform: scale(1.1);
   opacity: 1;
+  border-color: rgba(186,230,253,0.9);
+  box-shadow:
+    inset 0 0 25px rgba(255,255,255,0.5),
+    0 0 24px rgba(125,211,252,0.9),
+    0 8px 22px rgba(11,42,74,0.45);
 }
 .carousel-track img:not(.active) {
-  opacity: 0.6;
+  opacity: 0.55;
   transform: scale(0.9);
 }
 
 @keyframes float {
-  0% { transform: translateY(0); }
-  100% { transform: translateY(-10px); }
+  0%   { translate: 0 0; }
+  100% { translate: 0 -10px; }
 }
 
 .carousel-btn {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background: white;
-  color: #c026d3;
+  background: var(--branco);
+  color: var(--azul-profundo);
   border: none;
   border-radius: 50%;
   width: 40px;
   height: 40px;
   cursor: pointer;
-  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+  box-shadow: 0 0 12px rgba(125,211,252,0.7);
   font-size: 1.3rem;
+  z-index: 10;
 }
 .carousel-btn:hover {
-  background: #f0abfc;
-  color: white;
+  background: var(--azul-gelo);
+  color: var(--azul-noite);
 }
 #prev { left: -20px; }
 #next { right: -20px; }
 
+/* ===== BOTÕES DE MÚSICA ===== */
 button.music-btn {
-  background: white;
-  color: #c026d3;
-  border: none;
+  background: rgba(255,255,255,0.9);
+  color: var(--azul-profundo);
+  border: 1px solid rgba(186,230,253,0.8);
   padding: 10px 20px;
   border-radius: 25px;
   cursor: pointer;
   font-weight: bold;
   margin: 10px;
   transition: 0.3s;
+  font-family: inherit;
+  backdrop-filter: blur(4px);
+  position: relative;
+  z-index: 2;
 }
 button.music-btn:hover {
-  background: #f0abfc;
-  color: white;
+  background: var(--azul-gelo);
+  color: var(--azul-noite);
+  box-shadow: 0 0 14px rgba(125,211,252,0.8);
 }
 
 footer {
   margin-top: 40px;
-  opacity: 0.8;
+  opacity: 0.9;
+  color: var(--neve);
+  position: relative;
+  z-index: 2;
+  padding-bottom: 20px;
+}
+
+/* ===== CHÃO DE NEVE ===== */
+.chao {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 110px;
+  background: linear-gradient(to top, #ffffff 0%, #e0f2fe 100%);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ===== BONECO DE NEVE ===== */
+.boneco {
+  position: fixed;
+  bottom: 60px;
+  left: 50%;
+  width: 110px;
+  height: auto;
+  transform: translateX(-50%);
+  transform-origin: 50% 100%;
+  animation: balancar 4s ease-in-out infinite;
+  filter: drop-shadow(0 6px 8px rgba(11,42,74,0.35));
+  z-index: 1;
+  pointer-events: none;
+}
+@keyframes balancar {
+  0%, 100% { transform: translateX(-50%) rotate(-2deg); }
+  50%      { transform: translateX(-50%) rotate(2deg); }
+}
+.braco-dir {
+  transform-box: view-box;
+  transform-origin: 86px 90px;
+  animation: acenar 2.4s ease-in-out infinite;
+}
+@keyframes acenar {
+  0%, 100% { transform: rotate(0deg); }
+  50%      { transform: rotate(-18deg); }
+}
+.braco-esq {
+  transform-box: view-box;
+  transform-origin: 34px 90px;
+  animation: acenar-esq 3s ease-in-out infinite;
+}
+@keyframes acenar-esq {
+  0%, 100% { transform: rotate(0deg); }
+  50%      { transform: rotate(10deg); }
+}
+.olho {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: piscar 5s infinite;
+}
+@keyframes piscar {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95%           { transform: scaleY(0.1); }
+}
+
+/* ===== NEVE ===== */
+#neve {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 3;
+}
+.floco {
+  position: absolute;
+  top: -30px;
+  color: var(--branco);
+  opacity: 0.9;
+  user-select: none;
+  animation: cair linear infinite;
+  text-shadow: 0 0 6px rgba(255,255,255,0.8);
+}
+.floco span {
+  display: inline-block;
+  animation: balancar-floco ease-in-out infinite alternate;
+}
+@keyframes cair {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(115vh); }
+}
+@keyframes balancar-floco {
+  0%   { transform: translateX(-15px); }
+  100% { transform: translateX(15px); }
+}
+
+@media (max-width: 600px) {
+  .carousel-track img { width: 160px; height: 160px; }
+  h1 { font-size: 1.8rem; }
+  .boneco { width: 90px; }
+}
+
+/* Quem prefere menos movimento não vê neve nem animações */
+@media (prefers-reduced-motion: reduce) {
+  #neve { display: none; }
+  .carousel-track img,
+  .boneco, .braco-dir, .braco-esq, .olho { animation: none; }
+  .carousel-track { transition: none; }
 }
 </style>
 </head>
 <body>
 
-<h1>💜 Nosso Cantinho 💜</h1>
+<h1>❄️ Nosso Cantinho ❄️</h1>
 <div id="contador"></div>
 
 <div class="carousel-container">
-  <button class="carousel-btn" id="prev">⟨</button>
+  <button class="carousel-btn" id="prev" aria-label="Foto anterior">⟨</button>
   <div class="carousel-track" id="carousel-track"></div>
-  <button class="carousel-btn" id="next">⟩</button>
+  <button class="carousel-btn" id="next" aria-label="Próxima foto">⟩</button>
 </div>
 
 <div>
@@ -121,7 +269,33 @@ footer {
   <button id="proxima" class="music-btn">⏭️ Próxima Música</button>
 </div>
 
-<footer>Para nunca esquecemos o poder da Babie. E do Patriarcado</footer>
+<footer>❄️ Para nunca esquecermos o poder da Babie. E do Patriarcado ❄️</footer>
+
+<div class="chao" aria-hidden="true"></div>
+<svg class="boneco" viewBox="0 0 120 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <circle cx="60" cy="140" r="36" fill="#ffffff" stroke="#bae6fd" stroke-width="1.5"/>
+  <circle cx="60" cy="92" r="28" fill="#ffffff" stroke="#bae6fd" stroke-width="1.5"/>
+  <circle cx="60" cy="50" r="22" fill="#ffffff" stroke="#bae6fd" stroke-width="1.5"/>
+  <circle cx="60" cy="88" r="3" fill="#1e3a8a"/>
+  <circle cx="60" cy="102" r="3" fill="#1e3a8a"/>
+  <circle cx="60" cy="118" r="3" fill="#1e3a8a"/>
+  <rect x="38" y="70" width="44" height="9" rx="4" fill="#38bdf8"/>
+  <rect x="72" y="76" width="7" height="18" rx="3" fill="#38bdf8"/>
+  <rect x="36" y="32" width="48" height="8" rx="3" fill="#1e3a8a"/>
+  <rect x="45" y="8" width="30" height="26" rx="4" fill="#1e3a8a"/>
+  <rect x="45" y="24" width="30" height="5" fill="#7dd3fc"/>
+  <circle class="olho" cx="52" cy="46" r="3" fill="#0b2a4a"/>
+  <circle class="olho" cx="68" cy="46" r="3" fill="#0b2a4a"/>
+  <path d="M60 50 L80 54 L60 56 Z" fill="#fb923c"/>
+  <circle cx="52" cy="59" r="1.6" fill="#0b2a4a"/>
+  <circle cx="56" cy="61" r="1.6" fill="#0b2a4a"/>
+  <circle cx="64" cy="61" r="1.6" fill="#0b2a4a"/>
+  <circle cx="68" cy="59" r="1.6" fill="#0b2a4a"/>
+  <line class="braco-esq" x1="34" y1="90" x2="10" y2="66" stroke="#7c4a1e" stroke-width="4" stroke-linecap="round"/>
+  <line class="braco-dir" x1="86" y1="90" x2="110" y2="66" stroke="#7c4a1e" stroke-width="4" stroke-linecap="round"/>
+</svg>
+
+<div id="neve" aria-hidden="true"></div>
 
 <script>
 const REPO_API = "https://api.github.com/repos/luanvictor480/Teste-site/contents/";
@@ -189,10 +363,10 @@ function atualizarCarrossel(init=false){
   const deslocamento = centerIndex * 220 - 220;
   if(init){
     track.style.transition="none";
-    track.style.transform=translateX(-${deslocamento}px);
+    track.style.transform=`translateX(-${deslocamento}px)`;
     setTimeout(()=>track.style.transition="transform 0.5s ease-in-out",50);
   } else {
-    track.style.transform=translateX(-${deslocamento}px);
+    track.style.transform=`translateX(-${deslocamento}px)`;
   }
 }
 
@@ -266,16 +440,44 @@ const dataInicio = new Date("2023-07-20T20:00:00");
 const contador = document.getElementById("contador");
 function atualizarContador() {
   const agora = new Date();
-  const diff = agora - dataInicio;
-  const anos = Math.floor(diff / (1000*60*60*24*365));
-  const meses = Math.floor((diff % (1000*60*60*24*365)) / (1000*60*60*24*30));
-  const dias = Math.floor((diff % (1000*60*60*24*30)) / (1000*60*60*24));
-  const horas = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
-  const minutos = Math.floor((diff % (1000*60*60)) / (1000*60));
-  contador.textContent = ${anos} anos, ${meses} meses, ${dias} dias, ${horas} horas e ${minutos} minutos juntos 💕;
+  let anos = agora.getFullYear() - dataInicio.getFullYear();
+  let meses = agora.getMonth() - dataInicio.getMonth();
+  let dias = agora.getDate() - dataInicio.getDate();
+  let horas = agora.getHours() - dataInicio.getHours();
+  let minutos = agora.getMinutes() - dataInicio.getMinutes();
+
+  if (minutos < 0) { minutos += 60; horas--; }
+  if (horas < 0)   { horas += 24; dias--; }
+  if (dias < 0) {
+    dias += new Date(agora.getFullYear(), agora.getMonth(), 0).getDate();
+    meses--;
+  }
+  if (meses < 0) { meses += 12; anos--; }
+
+  contador.textContent = `${anos} anos, ${meses} meses, ${dias} dias, ${horas} horas e ${minutos} minutos juntos 💕`;
 }
 atualizarContador();
 setInterval(atualizarContador,60000);
+
+// ===== Neve caindo =====
+function criarNeve(quantidade) {
+  const neve = document.getElementById("neve");
+  const simbolos = ["❄", "❅", "❆", "•", "✻"];
+  for (let i = 0; i < quantidade; i++) {
+    const floco = document.createElement("div");
+    floco.className = "floco";
+    const span = document.createElement("span");
+    span.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
+    floco.appendChild(span);
+    floco.style.left = Math.random() * 100 + "vw";
+    floco.style.fontSize = (8 + Math.random() * 16) + "px";
+    floco.style.animationDuration = (6 + Math.random() * 9) + "s";
+    floco.style.animationDelay = -Math.random() * 15 + "s";
+    span.style.animationDuration = (2 + Math.random() * 3) + "s";
+    neve.appendChild(floco);
+  }
+}
+criarNeve(60);
 
 carregarArquivos();
 </script>

@@ -3,352 +3,129 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>❄️ Nosso Cantinho ❄️</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<title>💜 Nosso Cantinho 💜</title>
 <style>
-  :root {
-    --azul-noite: #0b2a4a;
-    --azul-gelo: #7dd3fc;
-    --azul-profundo: #1e3a8a;
-    --branco: #ffffff;
-    --neve: #e0f2fe;
-  }
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #f9a8d4, #c084fc);
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+h1 {
+  font-size: 2.5rem;
+  margin-top: 2rem;
+  text-shadow: 0 3px 8px rgba(0,0,0,0.3);
+}
+#contador {
+  font-size: 1.1rem;
+  background: rgba(255,255,255,0.2);
+  display: inline-block;
+  padding: 10px 25px;
+  border-radius: 12px;
+  margin: 10px 0 30px 0;
+}
 
-  * { box-sizing: border-box; }
+.carousel-container {
+  position: relative;
+  overflow: hidden;
+  width: 90%;
+  max-width: 700px;
+  margin: 0 auto 30px auto;
+}
+.carousel-track {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+  gap: 20px;
+}
+.carousel-track img {
+  width: 200px;
+  height: 200px;
+  border-radius: 15px;
+  object-fit: cover;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  transition: transform 0.5s ease, opacity 0.5s ease;
+  animation: float 3s ease-in-out infinite alternate;
+}
+.carousel-track img.active {
+  transform: scale(1.1);
+  opacity: 1;
+}
+.carousel-track img:not(.active) {
+  opacity: 0.6;
+  transform: scale(0.9);
+}
 
-  body {
-    margin: 0;
-    min-height: 100vh;
-    font-family: "Poppins", sans-serif;
-    background: linear-gradient(180deg, var(--azul-noite) 0%, #1d5a8c 50%, #7dd3fc 85%, var(--neve) 100%);
-    background-attachment: fixed;
-    color: var(--branco);
-    text-align: center;
-    overflow-x: hidden;
-  }
+@keyframes float {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-10px); }
+}
 
-  /* ===== CONTEÚDO ===== */
-  .conteudo {
-    position: relative;
-    z-index: 3;
-    padding-bottom: 10px;
-  }
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: white;
+  color: #c026d3;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+  font-size: 1.3rem;
+}
+.carousel-btn:hover {
+  background: #f0abfc;
+  color: white;
+}
+#prev { left: -20px; }
+#next { right: -20px; }
 
-  h1 {
-    font-size: 2rem;
-    margin: 0;
-    padding-top: 1.5rem;
-    color: var(--neve);
-    text-shadow: 0 0 12px rgba(125, 211, 252, 0.8), 0 3px 8px rgba(0,0,0,0.4);
-  }
+button.music-btn {
+  background: white;
+  color: #c026d3;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: bold;
+  margin: 10px;
+  transition: 0.3s;
+}
+button.music-btn:hover {
+  background: #f0abfc;
+  color: white;
+}
 
-  .subtitulo {
-    font-size: 0.95rem;
-    color: var(--azul-gelo);
-    margin-top: 4px;
-  }
-
-  #contador {
-    font-size: 1rem;
-    background: rgba(255,255,255,0.15);
-    display: inline-block;
-    padding: 8px 18px;
-    border-radius: 12px;
-    margin: 12px 0 8px 0;
-    border: 1px solid rgba(186, 230, 253, 0.6);
-    backdrop-filter: blur(4px);
-  }
-
-  #natal {
-    display: block;
-    font-size: 0.95rem;
-    color: var(--neve);
-    margin-bottom: 22px;
-  }
-
-  /* ===== CARROSSEL ===== */
-  .carousel-container {
-    position: relative;
-    overflow: hidden;
-    width: 95vw;
-    max-width: 700px;
-    margin: 0 auto 30px auto;
-    padding: 10px 0;
-  }
-  .carousel-track {
-    display: flex;
-    transition: transform 0.6s ease-in-out;
-    gap: 16px;
-    will-change: transform;
-  }
-  .carousel-track img {
-    width: 160px;
-    height: 160px;
-    border-radius: 15px;
-    border: 4px solid var(--branco);
-    object-fit: cover;
-    box-shadow: 0 5px 18px rgba(0,0,0,0.35);
-    transition: transform 0.4s ease, opacity 0.4s ease, border-color 0.4s ease;
-    animation: float 3s ease-in-out infinite alternate;
-    flex-shrink: 0;
-  }
-  /* translate no float e transform no scale não se conflitam */
-  .carousel-track img.active {
-    transform: scale(1.1);
-    opacity: 1;
-    border-color: var(--azul-gelo);
-    box-shadow: 0 0 22px rgba(125, 211, 252, 0.9);
-  }
-  .carousel-track img:not(.active) {
-    opacity: 0.6;
-    transform: scale(0.9);
-  }
-
-  @keyframes float {
-    0%   { translate: 0 0; }
-    100% { translate: 0 -10px; }
-  }
-
-  .carousel-btn {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background: var(--branco);
-    color: var(--azul-profundo);
-    border: none;
-    border-radius: 50%;
-    width: 40px;
-    height: 40px;
-    cursor: pointer;
-    box-shadow: 0 0 10px rgba(0,0,0,0.3);
-    font-size: 1.3rem;
-    z-index: 10;
-  }
-  .carousel-btn:hover {
-    background: var(--azul-gelo);
-    color: var(--azul-noite);
-  }
-  #prev { left: 5px; }
-  #next { right: 5px; }
-
-  /* ===== BOTÕES DE MÚSICA ===== */
-  button.music-btn {
-    background: var(--branco);
-    color: var(--azul-profundo);
-    border: none;
-    padding: 10px 20px;
-    border-radius: 25px;
-    cursor: pointer;
-    font-weight: bold;
-    margin: 10px;
-    transition: 0.3s;
-    font-family: inherit;
-  }
-  button.music-btn:hover {
-    background: var(--azul-gelo);
-    color: var(--azul-noite);
-  }
-
-  /* ===== CENA DO BONECO DE NEVE ===== */
-  .cena {
-    position: relative;
-    height: 230px;
-    margin-top: 30px;
-    z-index: 2;
-  }
-  .colinas {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 120px;
-    background:
-      radial-gradient(ellipse 60% 100% at 20% 100%, #ffffff 60%, transparent 62%),
-      radial-gradient(ellipse 55% 90% at 75% 100%, #f0f9ff 60%, transparent 62%),
-      linear-gradient(to top, #ffffff 0%, #e0f2fe 100%);
-    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-  }
-
-  .boneco {
-    position: absolute;
-    bottom: 40px;
-    left: 50%;
-    width: 120px;
-    height: auto;
-    transform: translateX(-50%);
-    transform-origin: 50% 100%;
-    animation: balancar 4s ease-in-out infinite;
-    filter: drop-shadow(0 6px 8px rgba(11, 42, 74, 0.35));
-  }
-  @keyframes balancar {
-    0%, 100% { transform: translateX(-50%) rotate(-2deg); }
-    50%      { transform: translateX(-50%) rotate(2deg); }
-  }
-  .braco-dir {
-    transform-box: view-box;
-    transform-origin: 86px 90px;
-    animation: acenar 2.4s ease-in-out infinite;
-  }
-  @keyframes acenar {
-    0%, 100% { transform: rotate(0deg); }
-    50%      { transform: rotate(-18deg); }
-  }
-  .braco-esq {
-    transform-box: view-box;
-    transform-origin: 34px 90px;
-    animation: acenar-esq 3s ease-in-out infinite;
-  }
-  @keyframes acenar-esq {
-    0%, 100% { transform: rotate(0deg); }
-    50%      { transform: rotate(10deg); }
-  }
-  .olho {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: piscar 5s infinite;
-  }
-  @keyframes piscar {
-    0%, 92%, 100% { transform: scaleY(1); }
-    95%           { transform: scaleY(0.1); }
-  }
-
-  /* ===== NEVE ===== */
-  #neve {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
-    z-index: 2;
-  }
-  .floco {
-    position: absolute;
-    top: -30px;
-    color: var(--branco);
-    opacity: 0.9;
-    user-select: none;
-    animation: cair linear infinite;
-    text-shadow: 0 0 6px rgba(255,255,255,0.8);
-  }
-  .floco span {
-    display: inline-block;
-    animation: balancar-floco ease-in-out infinite alternate;
-  }
-  @keyframes cair {
-    0%   { transform: translateY(0); }
-    100% { transform: translateY(115vh); }
-  }
-  @keyframes balancar-floco {
-    0%   { transform: translateX(-15px); }
-    100% { transform: translateX(15px); }
-  }
-
-  /* ===== LUZES DE NATAL (topo) ===== */
-  .luzes {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 14px;
-    background: radial-gradient(circle, #bae6fd 4px, transparent 5px) 0 0 / 24px 14px repeat-x;
-    animation: piscar-luzes 2s ease-in-out infinite alternate;
-    z-index: 4;
-    pointer-events: none;
-  }
-  @keyframes piscar-luzes {
-    0%   { opacity: 1; }
-    100% { opacity: 0.4; }
-  }
-
-  footer {
-    position: relative;
-    z-index: 3;
-    font-size: 0.9rem;
-    opacity: 0.95;
-    padding: 0 20px 20px;
-    color: var(--neve);
-  }
-
-  @media (max-width: 600px) {
-    .carousel-track img {
-      width: 120px;
-      height: 120px;
-    }
-    h1 { font-size: 1.6rem; }
-    .boneco { width: 95px; }
-  }
-
-  /* Quem prefere menos movimento não vê neve nem animações */
-  @media (prefers-reduced-motion: reduce) {
-    #neve, .luzes { display: none; }
-    .carousel-track img,
-    .boneco, .braco-dir, .braco-esq, .olho { animation: none; }
-    .carousel-track { transition: none; }
-  }
+footer {
+  margin-top: 40px;
+  opacity: 0.8;
+}
 </style>
 </head>
 <body>
 
-<div class="luzes" aria-hidden="true"></div>
-<div id="neve" aria-hidden="true"></div>
+<h1>💜 Nosso Cantinho 💜</h1>
+<div id="contador"></div>
 
-<div class="conteudo">
-  <h1>❄️ Nosso Cantinho ❄️</h1>
-  <p class="subtitulo">Um inverno inteiro de lembranças</p>
-  <div id="contador"></div>
-  <span id="natal"></span>
-
-  <div class="carousel-container">
-    <button class="carousel-btn" id="prev" aria-label="Foto anterior">⟨</button>
-    <div class="carousel-track" id="carousel-track"></div>
-    <button class="carousel-btn" id="next" aria-label="Próxima foto">⟩</button>
-  </div>
-
-  <div>
-    <button id="tocar" class="music-btn">🔇 Tocar Música</button>
-    <button id="proxima" class="music-btn" aria-label="Próxima música">⏭ Próxima Música</button>
-  </div>
+<div class="carousel-container">
+  <button class="carousel-btn" id="prev">⟨</button>
+  <div class="carousel-track" id="carousel-track"></div>
+  <button class="carousel-btn" id="next">⟩</button>
 </div>
 
-<div class="cena" aria-hidden="true">
-  <div class="colinas"></div>
-  <svg class="boneco" viewBox="0 0 120 180" xmlns="http://www.w3.org/2000/svg">
-    <!-- corpo -->
-    <circle cx="60" cy="140" r="36" fill="#ffffff" stroke="#bae6fd" stroke-width="1.5"/>
-    <circle cx="60" cy="92" r="28" fill="#ffffff" stroke="#bae6fd" stroke-width="1.5"/>
-    <circle cx="60" cy="50" r="22" fill="#ffffff" stroke="#bae6fd" stroke-width="1.5"/>
-    <!-- botões -->
-    <circle cx="60" cy="88" r="3" fill="#1e3a8a"/>
-    <circle cx="60" cy="102" r="3" fill="#1e3a8a"/>
-    <circle cx="60" cy="118" r="3" fill="#1e3a8a"/>
-    <!-- cachecol -->
-    <rect x="38" y="70" width="44" height="9" rx="4" fill="#38bdf8"/>
-    <rect x="72" y="76" width="7" height="18" rx="3" fill="#38bdf8"/>
-    <!-- chapéu -->
-    <rect x="36" y="32" width="48" height="8" rx="3" fill="#1e3a8a"/>
-    <rect x="45" y="8" width="30" height="26" rx="4" fill="#1e3a8a"/>
-    <rect x="45" y="24" width="30" height="5" fill="#7dd3fc"/>
-    <!-- olhos -->
-    <circle class="olho" cx="52" cy="46" r="3" fill="#0b2a4a"/>
-    <circle class="olho" cx="68" cy="46" r="3" fill="#0b2a4a"/>
-    <!-- nariz (cenoura) -->
-    <path d="M60 50 L80 54 L60 56 Z" fill="#fb923c"/>
-    <!-- boca -->
-    <circle cx="52" cy="59" r="1.6" fill="#0b2a4a"/>
-    <circle cx="56" cy="61" r="1.6" fill="#0b2a4a"/>
-    <circle cx="64" cy="61" r="1.6" fill="#0b2a4a"/>
-    <circle cx="68" cy="59" r="1.6" fill="#0b2a4a"/>
-    <!-- braços -->
-    <line class="braco-esq" x1="34" y1="90" x2="10" y2="66" stroke="#7c4a1e" stroke-width="4" stroke-linecap="round"/>
-    <line class="braco-dir" x1="86" y1="90" x2="110" y2="66" stroke="#7c4a1e" stroke-width="4" stroke-linecap="round"/>
-  </svg>
+<div>
+  <button id="tocar" class="music-btn">🔇 Tocar Música</button>
+  <button id="proxima" class="music-btn">⏭️ Próxima Música</button>
 </div>
 
-<footer>❄️ Para nunca esquecermos o poder da Babie. E do Patriarcado ❄️</footer>
+<footer>Para nunca esquecemos o poder da Babie. E do Patriarcado</footer>
 
 <script>
 const REPO_API = "https://api.github.com/repos/luanvictor480/Teste-site/contents/";
 const track = document.getElementById("carousel-track");
-const container = track.parentElement;
 let imagens = [];
 let musicas = [];
 let audio = new Audio();
@@ -356,209 +133,149 @@ let tocando = false;
 let indexFoto = 0;
 let indexMusica = 0;
 let autoplayInterval;
-let pausado = false;
 
-// ===== Carregar arquivos do repositório =====
+// ===== Carregar arquivos do GitHub =====
 async function carregarArquivos() {
-  try {
-    const res = await fetch(REPO_API);
-    const data = await res.json();
-    imagens = data.filter(f => f.name.match(/\.(jpg|jpeg|png)$/i)).map(f => f.download_url);
-    musicas = data.filter(f => f.name.match(/\.mp3$/i)).map(f => f.download_url);
-    montarCarrossel();
-    iniciarAutoplay();
-  } catch (err) {
-    console.error("Erro ao carregar arquivos:", err);
-  }
-}
-
-// ===== Carrossel =====
-function montarCarrossel() {
-  track.innerHTML = "";
-  imagens.forEach((url, i) => {
-    const img = document.createElement("img");
-    img.src = url;
-    img.alt = `Foto ${i + 1}`;
-    track.appendChild(img);
-  });
-  indexFoto = 0;
-  atualizarCarrossel();
-}
-
-function atualizarCarrossel() {
-  const imgs = track.querySelectorAll("img");
-  if (imgs.length === 0) return;
-
-  imgs.forEach(img => img.classList.remove("active"));
-  const atual = imgs[indexFoto];
-  atual.classList.add("active");
-
-  // Centraliza a foto ativa no container
-  const deslocamento = atual.offsetLeft - (container.offsetWidth - atual.offsetWidth) / 2;
-  track.style.transform = `translateX(-${deslocamento}px)`;
-}
-
-function proximaFoto() {
-  if (imagens.length === 0) return;
-  indexFoto = (indexFoto + 1) % imagens.length;
-  atualizarCarrossel();
-}
-
-function fotoAnterior() {
-  if (imagens.length === 0) return;
-  indexFoto = (indexFoto - 1 + imagens.length) % imagens.length;
-  atualizarCarrossel();
-}
-
-document.getElementById("next").addEventListener("click", () => {
-  proximaFoto();
-  reiniciarAutoplay();
-});
-document.getElementById("prev").addEventListener("click", () => {
-  fotoAnterior();
-  reiniciarAutoplay();
-});
-
-// Recalcula o centro se a tela mudar de tamanho ou girar
-window.addEventListener("resize", atualizarCarrossel);
-
-// ===== Autoplay (pausa quando o usuário interage) =====
-function iniciarAutoplay() {
-  clearInterval(autoplayInterval);
-  autoplayInterval = setInterval(() => {
-    if (!pausado) proximaFoto();
-  }, 3000);
-}
-function reiniciarAutoplay() {
+  const res = await fetch(REPO_API);
+  const data = await res.json();
+  imagens = data.filter(f => f.name.match(/\.(jpg|jpeg|png)$/i)).map(f => f.download_url);
+  musicas = data.filter(f => f.name.match(/\.mp3$/i)).map(f => f.download_url);
+  montarCarrossel();
   iniciarAutoplay();
 }
 
-container.addEventListener("pointerenter", () => { pausado = true; });
-container.addEventListener("pointerleave", () => {
-  setTimeout(() => { pausado = false; }, 2000);
-});
-
-// ===== Deslizar o dedo para trocar de foto =====
-let toqueX = null;
-container.addEventListener("touchstart", e => {
-  toqueX = e.touches[0].clientX;
-}, { passive: true });
-
-container.addEventListener("touchend", e => {
-  if (toqueX === null) return;
-  const dx = e.changedTouches[0].clientX - toqueX;
-  if (Math.abs(dx) > 50) {
-    dx < 0 ? proximaFoto() : fotoAnterior();
-    reiniciarAutoplay();
+// ===== Montar Carrossel Infinito =====
+function montarCarrossel() {
+  track.innerHTML = "";
+  const total = imagens.length;
+  if(total>0){
+    // clonar todas as imagens à esquerda
+    imagens.forEach(url=>{
+      const img = document.createElement("img");
+      img.src = url;
+      track.appendChild(img);
+    });
+    // imagens reais
+    imagens.forEach(url=>{
+      const img = document.createElement("img");
+      img.src = url;
+      track.appendChild(img);
+    });
+    // clonar todas as imagens à direita
+    imagens.forEach(url=>{
+      const img = document.createElement("img");
+      img.src = url;
+      track.appendChild(img);
+    });
+    indexFoto = total; // começa no bloco do meio
   }
-  toqueX = null;
-});
+  atualizarCarrossel(true);
+}
+
+// ===== Atualizar carrossel =====
+function atualizarCarrossel(init=false){
+  const imgs = document.querySelectorAll("#carousel-track img");
+  imgs.forEach(img=>img.classList.remove("active"));
+
+  const total = imagens.length;
+  let centerIndex = indexFoto;
+  let prev = centerIndex-1;
+  let next = centerIndex+1;
+
+  imgs[prev].classList.add("active");
+  imgs[centerIndex].classList.add("active");
+  imgs[next].classList.add("active");
+
+  const deslocamento = centerIndex * 220 - 220;
+  if(init){
+    track.style.transition="none";
+    track.style.transform=translateX(-${deslocamento}px);
+    setTimeout(()=>track.style.transition="transform 0.5s ease-in-out",50);
+  } else {
+    track.style.transform=translateX(-${deslocamento}px);
+  }
+}
+
+// ===== Navegação do carrossel =====
+document.getElementById("next").addEventListener("click",avancarCarrossel);
+document.getElementById("prev").addEventListener("click",recuarCarrossel);
+
+function avancarCarrossel(){
+  const total = imagens.length;
+  indexFoto++;
+  atualizarCarrossel();
+  if(indexFoto >= 2*total){
+    setTimeout(()=>{
+      track.style.transition="none";
+      indexFoto = total;
+      atualizarCarrossel(true);
+      setTimeout(()=>track.style.transition="transform 0.5s ease-in-out",50);
+    },500);
+  }
+}
+
+function recuarCarrossel(){
+  const total = imagens.length;
+  indexFoto--;
+  atualizarCarrossel();
+  if(indexFoto < total){
+    setTimeout(()=>{
+      track.style.transition="none";
+      indexFoto = total + (indexFoto%total);
+      atualizarCarrossel(true);
+      setTimeout(()=>track.style.transition="transform 0.5s ease-in-out",50);
+    },500);
+  }
+}
+
+// ===== Autoplay carrossel =====
+function iniciarAutoplay(){
+  clearInterval(autoplayInterval);
+  autoplayInterval = setInterval(avancarCarrossel,3000);
+}
 
 // ===== Música =====
-const botaoTocar = document.getElementById("tocar");
-
-function atualizarBotaoTocar() {
-  botaoTocar.textContent = tocando ? "🔊 Pausar Música" : "🔇 Tocar Música";
-}
-
 function tocarMusica() {
-  if (musicas.length === 0) return;
-
-  if (!tocando) {
-    if (!audio.src) audio.src = musicas[indexMusica];
-    audio.play()
-      .then(() => {
-        tocando = true;
-        atualizarBotaoTocar();
-      })
-      .catch(err => {
-        console.warn("Não foi possível tocar a música:", err);
-        tocando = false;
-        atualizarBotaoTocar();
-      });
+  if(musicas.length===0) return;
+  if(!tocando){
+    audio.src = musicas[indexMusica];
+    audio.play();
+    tocando=true;
+    document.getElementById("tocar").textContent="🔊 Pausar Música";
   } else {
     audio.pause();
-    tocando = false;
-    atualizarBotaoTocar();
+    tocando=false;
+    document.getElementById("tocar").textContent="🔇 Tocar Música";
   }
 }
 
-function proximaMusica() {
-  if (musicas.length === 0) return;
-  indexMusica = (indexMusica + 1) % musicas.length;
+function proximaMusica(){
+  if(musicas.length===0) return;
+  indexMusica = (indexMusica+1) % musicas.length;
   audio.src = musicas[indexMusica];
-  if (tocando) {
-    audio.play().catch(err => console.warn("Erro ao trocar música:", err));
-  }
+  if(tocando) audio.play();
 }
 
-audio.addEventListener("ended", proximaMusica);
-botaoTocar.addEventListener("click", tocarMusica);
-document.getElementById("proxima").addEventListener("click", proximaMusica);
+audio.addEventListener("ended",proximaMusica);
 
-// ===== Contador de tempo juntos (diferença real pelo calendário) =====
+document.getElementById("tocar").addEventListener("click",tocarMusica);
+document.getElementById("proxima").addEventListener("click",proximaMusica);
+
+// ===== Contador =====
 const dataInicio = new Date("2023-07-20T20:00:00");
 const contador = document.getElementById("contador");
-
 function atualizarContador() {
   const agora = new Date();
-  let anos = agora.getFullYear() - dataInicio.getFullYear();
-  let meses = agora.getMonth() - dataInicio.getMonth();
-  let dias = agora.getDate() - dataInicio.getDate();
-  let horas = agora.getHours() - dataInicio.getHours();
-  let minutos = agora.getMinutes() - dataInicio.getMinutes();
-
-  if (minutos < 0) { minutos += 60; horas--; }
-  if (horas < 0)   { horas += 24; dias--; }
-  if (dias < 0) {
-    dias += new Date(agora.getFullYear(), agora.getMonth(), 0).getDate();
-    meses--;
-  }
-  if (meses < 0) { meses += 12; anos--; }
-
-  contador.textContent = `${anos} anos, ${meses} meses, ${dias} dias, ${horas} horas e ${minutos} minutos juntos 💕`;
+  const diff = agora - dataInicio;
+  const anos = Math.floor(diff / (1000*60*60*24*365));
+  const meses = Math.floor((diff % (1000*60*60*24*365)) / (1000*60*60*24*30));
+  const dias = Math.floor((diff % (1000*60*60*24*30)) / (1000*60*60*24));
+  const horas = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+  const minutos = Math.floor((diff % (1000*60*60)) / (1000*60));
+  contador.textContent = ${anos} anos, ${meses} meses, ${dias} dias, ${horas} horas e ${minutos} minutos juntos 💕;
 }
 atualizarContador();
-setInterval(atualizarContador, 60000);
-
-// ===== Contagem regressiva para o Natal =====
-const natalEl = document.getElementById("natal");
-
-function atualizarNatal() {
-  const agora = new Date();
-  let natal = new Date(agora.getFullYear(), 11, 25, 0, 0, 0);
-  if (agora > natal) natal = new Date(agora.getFullYear() + 1, 11, 25, 0, 0, 0);
-
-  const diff = natal - agora;
-  const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
-  const horas = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-
-  natalEl.textContent = dias === 0 && horas < 24 && agora.getMonth() === 11 && agora.getDate() === 25
-    ? "🎄 Feliz Natal! 🎁"
-    : `🎁 Faltam ${dias} dias e ${horas} horas para o Natal 🎄`;
-}
-atualizarNatal();
-setInterval(atualizarNatal, 60000);
-
-// ===== Neve =====
-function criarNeve(quantidade) {
-  const neve = document.getElementById("neve");
-  const simbolos = ["❄", "❅", "❆", "•", "✻"];
-  for (let i = 0; i < quantidade; i++) {
-    const floco = document.createElement("div");
-    floco.className = "floco";
-    const span = document.createElement("span");
-    span.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
-    floco.appendChild(span);
-    floco.style.left = Math.random() * 100 + "vw";
-    floco.style.fontSize = (8 + Math.random() * 16) + "px";
-    floco.style.animationDuration = (6 + Math.random() * 9) + "s";
-    floco.style.animationDelay = -Math.random() * 15 + "s";
-    span.style.animationDuration = (2 + Math.random() * 3) + "s";
-    neve.appendChild(floco);
-  }
-}
-criarNeve(60);
+setInterval(atualizarContador,60000);
 
 carregarArquivos();
 </script>

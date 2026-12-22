@@ -180,24 +180,6 @@ footer {
   0%, 100% { transform: translateX(-50%) rotate(-2deg); }
   50%      { transform: translateX(-50%) rotate(2deg); }
 }
-.braco-dir {
-  transform-box: view-box;
-  transform-origin: 86px 90px;
-  animation: acenar 2.4s ease-in-out infinite;
-}
-@keyframes acenar {
-  0%, 100% { transform: rotate(0deg); }
-  50%      { transform: rotate(-18deg); }
-}
-.braco-esq {
-  transform-box: view-box;
-  transform-origin: 34px 90px;
-  animation: acenar-esq 3s ease-in-out infinite;
-}
-@keyframes acenar-esq {
-  0%, 100% { transform: rotate(0deg); }
-  50%      { transform: rotate(10deg); }
-}
 .olho {
   transform-box: fill-box;
   transform-origin: center;
@@ -214,16 +196,16 @@ footer {
   inset: 0;
   pointer-events: none;
   overflow: hidden;
-  z-index: 3;
+  z-index: 5;
 }
 .floco {
   position: absolute;
   top: -30px;
   color: var(--branco);
-  opacity: 0.9;
+  opacity: 0.95;
   user-select: none;
   animation: cair linear infinite;
-  text-shadow: 0 0 6px rgba(255,255,255,0.8);
+  text-shadow: 0 0 6px rgba(255,255,255,0.9);
 }
 .floco span {
   display: inline-block;
@@ -248,7 +230,7 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   #neve { display: none; }
   .carousel-track img,
-  .boneco, .braco-dir, .braco-esq, .olho { animation: none; }
+  .boneco, .olho { animation: none; }
   .carousel-track { transition: none; }
 }
 </style>
@@ -291,8 +273,21 @@ footer {
   <circle cx="56" cy="61" r="1.6" fill="#0b2a4a"/>
   <circle cx="64" cy="61" r="1.6" fill="#0b2a4a"/>
   <circle cx="68" cy="59" r="1.6" fill="#0b2a4a"/>
-  <line class="braco-esq" x1="34" y1="90" x2="10" y2="66" stroke="#7c4a1e" stroke-width="4" stroke-linecap="round"/>
-  <line class="braco-dir" x1="86" y1="90" x2="110" y2="66" stroke="#7c4a1e" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- braço esquerdo: balança girando em torno do ombro (34, 90) -->
+  <line x1="34" y1="90" x2="10" y2="66" stroke="#7c4a1e" stroke-width="4" stroke-linecap="round">
+    <animateTransform attributeName="transform" type="rotate"
+      values="0 34 90; 12 34 90; 0 34 90; -8 34 90; 0 34 90"
+      dur="3s" repeatCount="indefinite"/>
+  </line>
+
+  <!-- braço direito: acena girando em torno do ombro (86, 90) -->
+  <line x1="86" y1="90" x2="110" y2="66" stroke="#7c4a1e" stroke-width="4" stroke-linecap="round">
+    <animateTransform attributeName="transform" type="rotate"
+      values="0 86 90; -25 86 90; 0 86 90; -25 86 90; 0 86 90"
+      keyTimes="0; 0.25; 0.5; 0.75; 1"
+      dur="2.4s" repeatCount="indefinite"/>
+  </line>
 </svg>
 
 <div id="neve" aria-hidden="true"></div>
@@ -322,21 +317,21 @@ async function carregarArquivos() {
 function montarCarrossel() {
   track.innerHTML = "";
   const total = imagens.length;
-  if(total>0){
+  if (total > 0) {
     // clonar todas as imagens à esquerda
-    imagens.forEach(url=>{
+    imagens.forEach(url => {
       const img = document.createElement("img");
       img.src = url;
       track.appendChild(img);
     });
     // imagens reais
-    imagens.forEach(url=>{
+    imagens.forEach(url => {
       const img = document.createElement("img");
       img.src = url;
       track.appendChild(img);
     });
     // clonar todas as imagens à direita
-    imagens.forEach(url=>{
+    imagens.forEach(url => {
       const img = document.createElement("img");
       img.src = url;
       track.appendChild(img);
@@ -346,94 +341,92 @@ function montarCarrossel() {
   atualizarCarrossel(true);
 }
 
-// ===== Atualizar carrossel =====
-function atualizarCarrossel(init=false){
-  const imgs = document.querySelectorAll("#carousel-track img");
-  imgs.forEach(img=>img.classList.remove("active"));
+// ===== Atualizar carrossel (centraliza só a foto ativa) =====
+function atualizarCarrossel(init = false) {
+  const imgs = track.querySelectorAll("img");
+  if (imgs.length === 0) return;
 
-  const total = imagens.length;
-  let centerIndex = indexFoto;
-  let prev = centerIndex-1;
-  let next = centerIndex+1;
+  imgs.forEach(img => img.classList.remove("active"));
+  const atual = imgs[indexFoto];
+  atual.classList.add("active");
 
-  imgs[prev].classList.add("active");
-  imgs[centerIndex].classList.add("active");
-  imgs[next].classList.add("active");
+  // Centro da foto atual = centro do container
+  const larguraContainer = track.parentElement.offsetWidth;
+  const deslocamento = atual.offsetLeft + atual.offsetWidth / 2 - larguraContainer / 2;
 
-  const deslocamento = centerIndex * 220 - 220;
-  if(init){
-    track.style.transition="none";
-    track.style.transform=`translateX(-${deslocamento}px)`;
-    setTimeout(()=>track.style.transition="transform 0.5s ease-in-out",50);
+  if (init) {
+    track.style.transition = "none";
+    track.style.transform = `translateX(-${deslocamento}px)`;
+    setTimeout(() => track.style.transition = "transform 0.5s ease-in-out", 50);
   } else {
-    track.style.transform=`translateX(-${deslocamento}px)`;
+    track.style.transform = `translateX(-${deslocamento}px)`;
   }
 }
+
+// Recalcula o centro se a tela mudar de tamanho ou girar
+window.addEventListener("resize", () => atualizarCarrossel(true));
 
 // ===== Navegação do carrossel =====
-document.getElementById("next").addEventListener("click",avancarCarrossel);
-document.getElementById("prev").addEventListener("click",recuarCarrossel);
+document.getElementById("next").addEventListener("click", avancarCarrossel);
+document.getElementById("prev").addEventListener("click", recuarCarrossel);
 
-function avancarCarrossel(){
+function avancarCarrossel() {
   const total = imagens.length;
+  if (total === 0) return;
   indexFoto++;
   atualizarCarrossel();
-  if(indexFoto >= 2*total){
-    setTimeout(()=>{
-      track.style.transition="none";
+  if (indexFoto >= 2 * total) {
+    setTimeout(() => {
       indexFoto = total;
       atualizarCarrossel(true);
-      setTimeout(()=>track.style.transition="transform 0.5s ease-in-out",50);
-    },500);
+    }, 500);
   }
 }
 
-function recuarCarrossel(){
+function recuarCarrossel() {
   const total = imagens.length;
+  if (total === 0) return;
   indexFoto--;
   atualizarCarrossel();
-  if(indexFoto < total){
-    setTimeout(()=>{
-      track.style.transition="none";
-      indexFoto = total + (indexFoto%total);
+  if (indexFoto < total) {
+    setTimeout(() => {
+      indexFoto = total + (indexFoto % total);
       atualizarCarrossel(true);
-      setTimeout(()=>track.style.transition="transform 0.5s ease-in-out",50);
-    },500);
+    }, 500);
   }
 }
 
 // ===== Autoplay carrossel =====
-function iniciarAutoplay(){
+function iniciarAutoplay() {
   clearInterval(autoplayInterval);
-  autoplayInterval = setInterval(avancarCarrossel,3000);
+  autoplayInterval = setInterval(avancarCarrossel, 3000);
 }
 
 // ===== Música =====
 function tocarMusica() {
-  if(musicas.length===0) return;
-  if(!tocando){
+  if (musicas.length === 0) return;
+  if (!tocando) {
     audio.src = musicas[indexMusica];
     audio.play();
-    tocando=true;
-    document.getElementById("tocar").textContent="🔊 Pausar Música";
+    tocando = true;
+    document.getElementById("tocar").textContent = "🔊 Pausar Música";
   } else {
     audio.pause();
-    tocando=false;
-    document.getElementById("tocar").textContent="🔇 Tocar Música";
+    tocando = false;
+    document.getElementById("tocar").textContent = "🔇 Tocar Música";
   }
 }
 
-function proximaMusica(){
-  if(musicas.length===0) return;
-  indexMusica = (indexMusica+1) % musicas.length;
+function proximaMusica() {
+  if (musicas.length === 0) return;
+  indexMusica = (indexMusica + 1) % musicas.length;
   audio.src = musicas[indexMusica];
-  if(tocando) audio.play();
+  if (tocando) audio.play();
 }
 
-audio.addEventListener("ended",proximaMusica);
-
-document.getElementById("tocar").addEventListener("click",tocarMusica);
-document.getElementById("proxima").addEventListener("click",proximaMusica);
+audio.addEventListener("ended", proximaMusica);
+document.getElementById("tocar").addEventListener("click", tocarMusica);
+document.getElementById("proxima").addEventListener("click", proximaMusica);
 
 // ===== Contador =====
 const dataInicio = new Date("2023-07-20T20:00:00");
@@ -457,7 +450,7 @@ function atualizarContador() {
   contador.textContent = `${anos} anos, ${meses} meses, ${dias} dias, ${horas} horas e ${minutos} minutos juntos 💕`;
 }
 atualizarContador();
-setInterval(atualizarContador,60000);
+setInterval(atualizarContador, 60000);
 
 // ===== Neve caindo =====
 function criarNeve(quantidade) {
@@ -470,14 +463,14 @@ function criarNeve(quantidade) {
     span.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
     floco.appendChild(span);
     floco.style.left = Math.random() * 100 + "vw";
-    floco.style.fontSize = (8 + Math.random() * 16) + "px";
+    floco.style.fontSize = (10 + Math.random() * 18) + "px";
     floco.style.animationDuration = (6 + Math.random() * 9) + "s";
     floco.style.animationDelay = -Math.random() * 15 + "s";
     span.style.animationDuration = (2 + Math.random() * 3) + "s";
     neve.appendChild(floco);
   }
 }
-criarNeve(60);
+criarNeve(70);
 
 carregarArquivos();
 </script>

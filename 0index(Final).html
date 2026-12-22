@@ -3,129 +3,216 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>💜 Nosso Cantinho 💜</title>
+<title>🎄 Nosso Cantinho 🎄</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-body {
-  margin: 0;
-  font-family: "Poppins", sans-serif;
-  background: linear-gradient(135deg, #f9a8d4, #c084fc);
-  color: white;
-  text-align: center;
-  overflow-x: hidden;
-}
-h1 {
-  font-size: 2.5rem;
-  margin-top: 2rem;
-  text-shadow: 0 3px 8px rgba(0,0,0,0.3);
-}
-#contador {
-  font-size: 1.1rem;
-  background: rgba(255,255,255,0.2);
-  display: inline-block;
-  padding: 10px 25px;
-  border-radius: 12px;
-  margin: 10px 0 30px 0;
-}
+  :root {
+    --vermelho: #b91c1c;
+    --verde: #14532d;
+    --dourado: #fcd34d;
+    --creme: #fff8ee;
+  }
 
-.carousel-container {
-  position: relative;
-  overflow: hidden;
-  width: 90%;
-  max-width: 700px;
-  margin: 0 auto 30px auto;
-}
-.carousel-track {
-  display: flex;
-  transition: transform 0.5s ease-in-out;
-  gap: 20px;
-}
-.carousel-track img {
-  width: 200px;
-  height: 200px;
-  border-radius: 15px;
-  object-fit: cover;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-  transition: transform 0.5s ease, opacity 0.5s ease;
-  animation: float 3s ease-in-out infinite alternate;
-}
-.carousel-track img.active {
-  transform: scale(1.1);
-  opacity: 1;
-}
-.carousel-track img:not(.active) {
-  opacity: 0.6;
-  transform: scale(0.9);
-}
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Poppins", sans-serif;
+    background: radial-gradient(circle at top, #991b1b 0%, #14532d 75%);
+    background-attachment: fixed;
+    color: var(--creme);
+    text-align: center;
+    overflow-x: hidden;
+  }
 
-@keyframes float {
-  0% { transform: translateY(0); }
-  100% { transform: translateY(-10px); }
-}
+  /* ===== LUZES DE NATAL ===== */
+  .luzes {
+    height: 14px;
+    background: radial-gradient(circle, #fde047 4px, transparent 5px) 0 0 / 24px 14px repeat-x;
+    animation: piscar 2s ease-in-out infinite alternate;
+    position: relative;
+    z-index: 1;
+  }
+  @keyframes piscar {
+    0%   { opacity: 1; }
+    100% { opacity: 0.5; }
+  }
 
-.carousel-btn {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  background: white;
-  color: #c026d3;
-  border: none;
-  border-radius: 50%;
-  width: 40px;
-  height: 40px;
-  cursor: pointer;
-  box-shadow: 0 0 10px rgba(0,0,0,0.3);
-  font-size: 1.3rem;
-}
-.carousel-btn:hover {
-  background: #f0abfc;
-  color: white;
-}
-#prev { left: -20px; }
-#next { right: -20px; }
+  /* ===== NEVE ===== */
+  #neve {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+  .flocos {
+    position: absolute;
+    top: -30px;
+    color: white;
+    opacity: 0.85;
+    user-select: none;
+    animation: cair linear infinite;
+  }
+  @keyframes cair {
+    0%   { transform: translateY(0); }
+    100% { transform: translateY(110vh); }
+  }
 
-button.music-btn {
-  background: white;
-  color: #c026d3;
-  border: none;
-  padding: 10px 20px;
-  border-radius: 25px;
-  cursor: pointer;
-  font-weight: bold;
-  margin: 10px;
-  transition: 0.3s;
-}
-button.music-btn:hover {
-  background: #f0abfc;
-  color: white;
-}
+  .conteudo {
+    position: relative;
+    z-index: 1;
+  }
 
-footer {
-  margin-top: 40px;
-  opacity: 0.8;
-}
+  h1 {
+    font-size: 2rem;
+    margin-top: 1.5rem;
+    color: var(--dourado);
+    text-shadow: 0 3px 8px rgba(0,0,0,0.4);
+  }
+
+  #contador {
+    font-size: 1rem;
+    background: rgba(255,255,255,0.15);
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 12px;
+    margin: 10px 0 25px 0;
+    border: 1px solid rgba(252, 211, 77, 0.5);
+  }
+
+  /* ===== CARROSSEL ===== */
+  .carousel-container {
+    position: relative;
+    overflow: hidden;
+    width: 95vw;
+    max-width: 700px;
+    margin: 0 auto 30px auto;
+    padding: 10px 0;
+  }
+  .carousel-track {
+    display: flex;
+    transition: transform 0.6s ease-in-out;
+    gap: 16px;
+    will-change: transform;
+  }
+  .carousel-track img {
+    width: 160px;
+    height: 160px;
+    border-radius: 15px;
+    border: 4px solid var(--creme);
+    object-fit: cover;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.35);
+    transition: transform 0.4s ease, opacity 0.4s ease;
+    animation: float 3s ease-in-out infinite alternate;
+    flex-shrink: 0;
+  }
+  /* translate no float e transform no scale não se conflitam */
+  .carousel-track img.active {
+    transform: scale(1.1);
+    opacity: 1;
+    border-color: var(--dourado);
+  }
+  .carousel-track img:not(.active) {
+    opacity: 0.6;
+    transform: scale(0.9);
+  }
+
+  @keyframes float {
+    0%   { translate: 0 0; }
+    100% { translate: 0 -10px; }
+  }
+
+  .carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--creme);
+    color: var(--vermelho);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    font-size: 1.3rem;
+    z-index: 10;
+  }
+  .carousel-btn:hover {
+    background: var(--dourado);
+    color: var(--verde);
+  }
+  #prev { left: 5px; }
+  #next { right: 5px; }
+
+  button.music-btn {
+    background: var(--creme);
+    color: var(--vermelho);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 10px;
+    transition: 0.3s;
+  }
+  button.music-btn:hover {
+    background: var(--dourado);
+    color: var(--verde);
+  }
+
+  footer {
+    margin-top: 40px;
+    opacity: 0.9;
+    font-size: 0.9rem;
+    padding-bottom: 20px;
+  }
+
+  @media (max-width: 600px) {
+    .carousel-track img {
+      width: 120px;
+      height: 120px;
+    }
+    h1 {
+      font-size: 1.6rem;
+    }
+  }
+
+  /* Quem prefere menos movimento não vê neve nem animações */
+  @media (prefers-reduced-motion: reduce) {
+    #neve { display: none; }
+    .luzes { animation: none; }
+    .carousel-track img { animation: none; }
+    .carousel-track { transition: none; }
+  }
 </style>
 </head>
 <body>
 
-<h1>💜 Nosso Cantinho 💜</h1>
-<div id="contador"></div>
+<div class="luzes" aria-hidden="true"></div>
+<div id="neve" aria-hidden="true"></div>
 
-<div class="carousel-container">
-  <button class="carousel-btn" id="prev">⟨</button>
-  <div class="carousel-track" id="carousel-track"></div>
-  <button class="carousel-btn" id="next">⟩</button>
+<div class="conteudo">
+  <h1>🎄 Nosso Cantinho 🎄</h1>
+  <div id="contador"></div>
+
+  <div class="carousel-container">
+    <button class="carousel-btn" id="prev" aria-label="Foto anterior">⟨</button>
+    <div class="carousel-track" id="carousel-track"></div>
+    <button class="carousel-btn" id="next" aria-label="Próxima foto">⟩</button>
+  </div>
+
+  <div>
+    <button id="tocar" class="music-btn">🔇 Tocar Música</button>
+    <button id="proxima" class="music-btn" aria-label="Próxima música">⏭ Próxima Música</button>
+  </div>
+
+  <footer>❄️ Para nunca esquecermos o poder da Babie. E do Patriarcado ❄️</footer>
 </div>
-
-<div>
-  <button id="tocar" class="music-btn">🔇 Tocar Música</button>
-  <button id="proxima" class="music-btn">⏭ Próxima Música</button>
-</div>
-
-<footer>Para nunca esquecemos o poder da Babie. E do Patriarcado</footer>
 
 <script>
 const REPO_API = "https://api.github.com/repos/luanvictor480/Teste-site/contents/";
 const track = document.getElementById("carousel-track");
+const container = track.parentElement;
 let imagens = [];
 let musicas = [];
 let audio = new Audio();
@@ -133,149 +220,187 @@ let tocando = false;
 let indexFoto = 0;
 let indexMusica = 0;
 let autoplayInterval;
+let pausado = false;
 
-// ===== Carregar arquivos do GitHub =====
+// ===== Carregar arquivos =====
 async function carregarArquivos() {
-  const res = await fetch(REPO_API);
-  const data = await res.json();
-  imagens = data.filter(f => f.name.match(/\.(jpg|jpeg|png)$/i)).map(f => f.download_url);
-  musicas = data.filter(f => f.name.match(/\.mp3$/i)).map(f => f.download_url);
-  montarCarrossel();
+  try {
+    const res = await fetch(REPO_API);
+    const data = await res.json();
+    imagens = data.filter(f => f.name.match(/\.(jpg|jpeg|png)$/i)).map(f => f.download_url);
+    musicas = data.filter(f => f.name.match(/\.mp3$/i)).map(f => f.download_url);
+    montarCarrossel();
+    iniciarAutoplay();
+  } catch (err) {
+    console.error("Erro ao carregar arquivos:", err);
+  }
+}
+
+// ===== Carrossel =====
+function montarCarrossel() {
+  track.innerHTML = "";
+  imagens.forEach((url, i) => {
+    const img = document.createElement("img");
+    img.src = url;
+    img.alt = `Foto ${i + 1}`;
+    track.appendChild(img);
+  });
+  indexFoto = 0;
+  atualizarCarrossel();
+}
+
+function atualizarCarrossel() {
+  const imgs = track.querySelectorAll("img");
+  if (imgs.length === 0) return;
+
+  imgs.forEach(img => img.classList.remove("active"));
+  const atual = imgs[indexFoto];
+  atual.classList.add("active");
+
+  // Centraliza a foto ativa no container
+  const deslocamento = atual.offsetLeft - (container.offsetWidth - atual.offsetWidth) / 2;
+  track.style.transform = `translateX(-${deslocamento}px)`;
+}
+
+function proximaFoto() {
+  if (imagens.length === 0) return;
+  indexFoto = (indexFoto + 1) % imagens.length;
+  atualizarCarrossel();
+}
+
+function fotoAnterior() {
+  if (imagens.length === 0) return;
+  indexFoto = (indexFoto - 1 + imagens.length) % imagens.length;
+  atualizarCarrossel();
+}
+
+document.getElementById("next").addEventListener("click", () => {
+  proximaFoto();
+  reiniciarAutoplay();
+});
+document.getElementById("prev").addEventListener("click", () => {
+  fotoAnterior();
+  reiniciarAutoplay();
+});
+
+// Recalcula o centro se a tela mudar de tamanho
+window.addEventListener("resize", atualizarCarrossel);
+
+// ===== Autoplay (pausa quando o usuário interage) =====
+function iniciarAutoplay() {
+  clearInterval(autoplayInterval);
+  autoplayInterval = setInterval(() => {
+    if (!pausado) proximaFoto();
+  }, 3000);
+}
+function reiniciarAutoplay() {
   iniciarAutoplay();
 }
 
-// ===== Montar Carrossel Infinito =====
-function montarCarrossel() {
-  track.innerHTML = "";
-  const total = imagens.length;
-  if(total>0){
-    // clonar todas as imagens à esquerda
-    imagens.forEach(url=>{
-      const img = document.createElement("img");
-      img.src = url;
-      track.appendChild(img);
-    });
-    // imagens reais
-    imagens.forEach(url=>{
-      const img = document.createElement("img");
-      img.src = url;
-      track.appendChild(img);
-    });
-    // clonar todas as imagens à direita
-    imagens.forEach(url=>{
-      const img = document.createElement("img");
-      img.src = url;
-      track.appendChild(img);
-    });
-    indexFoto = total; // começa no bloco do meio
+container.addEventListener("pointerenter", () => { pausado = true; });
+container.addEventListener("pointerleave", () => {
+  setTimeout(() => { pausado = false; }, 2000);
+});
+
+// ===== Deslizar o dedo para trocar de foto =====
+let toqueX = null;
+container.addEventListener("touchstart", e => {
+  toqueX = e.touches[0].clientX;
+}, { passive: true });
+
+container.addEventListener("touchend", e => {
+  if (toqueX === null) return;
+  const dx = e.changedTouches[0].clientX - toqueX;
+  if (Math.abs(dx) > 50) {
+    dx < 0 ? proximaFoto() : fotoAnterior();
+    reiniciarAutoplay();
   }
-  atualizarCarrossel(true);
-}
-
-// ===== Atualizar carrossel =====
-function atualizarCarrossel(init=false){
-  const imgs = document.querySelectorAll("#carousel-track img");
-  imgs.forEach(img=>img.classList.remove("active"));
-
-  const total = imagens.length;
-  let centerIndex = indexFoto;
-  let prev = centerIndex-1;
-  let next = centerIndex+1;
-
-  imgs[prev].classList.add("active");
-  imgs[centerIndex].classList.add("active");
-  imgs[next].classList.add("active");
-
-  const deslocamento = centerIndex * 220 - 220;
-  if(init){
-    track.style.transition="none";
-    track.style.transform=`translateX(-${deslocamento}px)`;
-    setTimeout(()=>track.style.transition="transform 0.5s ease-in-out",50);
-  } else {
-    track.style.transform=`translateX(-${deslocamento}px)`;
-  }
-}
-
-// ===== Navegação do carrossel =====
-document.getElementById("next").addEventListener("click",avancarCarrossel);
-document.getElementById("prev").addEventListener("click",recuarCarrossel);
-
-function avancarCarrossel(){
-  const total = imagens.length;
-  indexFoto++;
-  atualizarCarrossel();
-  if(indexFoto >= 2*total){
-    setTimeout(()=>{
-      track.style.transition="none";
-      indexFoto = total;
-      atualizarCarrossel(true);
-      setTimeout(()=>track.style.transition="transform 0.5s ease-in-out",50);
-    },500);
-  }
-}
-
-function recuarCarrossel(){
-  const total = imagens.length;
-  indexFoto--;
-  atualizarCarrossel();
-  if(indexFoto < total){
-    setTimeout(()=>{
-      track.style.transition="none";
-      indexFoto = total + (indexFoto%total);
-      atualizarCarrossel(true);
-      setTimeout(()=>track.style.transition="transform 0.5s ease-in-out",50);
-    },500);
-  }
-}
-
-// ===== Autoplay carrossel =====
-function iniciarAutoplay(){
-  clearInterval(autoplayInterval);
-  autoplayInterval = setInterval(avancarCarrossel,3000);
-}
+  toqueX = null;
+});
 
 // ===== Música =====
+const botaoTocar = document.getElementById("tocar");
+
+function atualizarBotaoTocar() {
+  botaoTocar.textContent = tocando ? "🔊 Pausar Música" : "🔇 Tocar Música";
+}
+
 function tocarMusica() {
-  if(musicas.length===0) return;
-  if(!tocando){
-    audio.src = musicas[indexMusica];
-    audio.play();
-    tocando=true;
-    document.getElementById("tocar").textContent="🔊 Pausar Música";
+  if (musicas.length === 0) return;
+
+  if (!tocando) {
+    if (!audio.src) audio.src = musicas[indexMusica];
+    audio.play()
+      .then(() => {
+        tocando = true;
+        atualizarBotaoTocar();
+      })
+      .catch(err => {
+        console.warn("Não foi possível tocar a música:", err);
+        tocando = false;
+        atualizarBotaoTocar();
+      });
   } else {
     audio.pause();
-    tocando=false;
-    document.getElementById("tocar").textContent="🔇 Tocar Música";
+    tocando = false;
+    atualizarBotaoTocar();
   }
 }
 
-function proximaMusica(){
-  if(musicas.length===0) return;
-  indexMusica = (indexMusica+1) % musicas.length;
+function proximaMusica() {
+  if (musicas.length === 0) return;
+  indexMusica = (indexMusica + 1) % musicas.length;
   audio.src = musicas[indexMusica];
-  if(tocando) audio.play();
+  if (tocando) {
+    audio.play().catch(err => console.warn("Erro ao trocar música:", err));
+  }
 }
 
-audio.addEventListener("ended",proximaMusica);
+audio.addEventListener("ended", proximaMusica);
+botaoTocar.addEventListener("click", tocarMusica);
+document.getElementById("proxima").addEventListener("click", proximaMusica);
 
-document.getElementById("tocar").addEventListener("click",tocarMusica);
-document.getElementById("proxima").addEventListener("click",proximaMusica);
-
-// ===== Contador =====
+// ===== Contador (diferença real pelo calendário) =====
 const dataInicio = new Date("2023-07-20T20:00:00");
 const contador = document.getElementById("contador");
+
 function atualizarContador() {
   const agora = new Date();
-  const diff = agora - dataInicio;
-  const anos = Math.floor(diff / (1000*60*60*24*365));
-  const meses = Math.floor((diff % (1000*60*60*24*365)) / (1000*60*60*24*30));
-  const dias = Math.floor((diff % (1000*60*60*24*30)) / (1000*60*60*24));
-  const horas = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
-  const minutos = Math.floor((diff % (1000*60*60)) / (1000*60));
+  let anos = agora.getFullYear() - dataInicio.getFullYear();
+  let meses = agora.getMonth() - dataInicio.getMonth();
+  let dias = agora.getDate() - dataInicio.getDate();
+  let horas = agora.getHours() - dataInicio.getHours();
+  let minutos = agora.getMinutes() - dataInicio.getMinutes();
+
+  if (minutos < 0) { minutos += 60; horas--; }
+  if (horas < 0)   { horas += 24; dias--; }
+  if (dias < 0) {
+    dias += new Date(agora.getFullYear(), agora.getMonth(), 0).getDate();
+    meses--;
+  }
+  if (meses < 0) { meses += 12; anos--; }
+
   contador.textContent = `${anos} anos, ${meses} meses, ${dias} dias, ${horas} horas e ${minutos} minutos juntos 💕`;
 }
 atualizarContador();
-setInterval(atualizarContador,60000);
+setInterval(atualizarContador, 60000);
+
+// ===== Neve =====
+function criarNeve(quantidade) {
+  const neve = document.getElementById("neve");
+  const simbolos = ["❄", "❅", "❆", "•"];
+  for (let i = 0; i < quantidade; i++) {
+    const floco = document.createElement("div");
+    floco.className = "flocos";
+    floco.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
+    floco.style.left = Math.random() * 100 + "vw";
+    floco.style.fontSize = (8 + Math.random() * 14) + "px";
+    floco.style.animationDuration = (6 + Math.random() * 8) + "s";
+    floco.style.animationDelay = -Math.random() * 12 + "s";
+    neve.appendChild(floco);
+  }
+}
+criarNeve(40);
 
 carregarArquivos();
 </script>
